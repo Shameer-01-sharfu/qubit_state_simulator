@@ -5,7 +5,13 @@ shows these figures with st.pyplot(). Keeping the plotting code here makes the
 app file short and easy to read.
 """
 
+import threading
+
 import matplotlib.pyplot as plt
+
+# Matplotlib is not thread-safe, and Streamlit runs each session in its own
+# thread. Hold this lock while creating and showing a figure.
+PLOT_LOCK = threading.RLock()
 
 # One color for |0> and one color for |1>. The same colors are used in all charts.
 STATE_COLORS = ("#2563eb", "#f97316")

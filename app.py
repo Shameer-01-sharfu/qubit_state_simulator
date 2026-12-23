@@ -140,14 +140,16 @@ def callout(html_text):
 
 def render_circuit(circuit, caption=None):
     """Show a quantum circuit diagram."""
-    st.pyplot(viz.draw_circuit(circuit))
+    with viz.PLOT_LOCK:
+        st.pyplot(viz.draw_circuit(circuit))
     if caption:
         st.caption(caption)
 
 
 def render_probability_chart(probabilities, title):
     """Show a bar chart of theoretical probabilities."""
-    st.pyplot(viz.plot_probabilities(probabilities, title=title))
+    with viz.PLOT_LOCK:
+        st.pyplot(viz.plot_probabilities(probabilities, title=title))
 
 
 def render_state_table(statevector):
@@ -419,7 +421,8 @@ with tab3:
             )
         with right:
             st.markdown("**Measurement histogram**")
-            st.pyplot(viz.plot_counts(counts, res_shots))
+            with viz.PLOT_LOCK:
+                st.pyplot(viz.plot_counts(counts, res_shots))
 
         st.markdown("##### What is happening?")
         if p0 > 0.999:
