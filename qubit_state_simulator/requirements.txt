@@ -1,0 +1,10 @@
+# Qubit States Representation and Measurement Simulator
+# Tested with Python 3.12 and the versions shown in the comments.
+# Qiskit 2.5.x and 2.6.x can crash (segmentation fault) when Streamlit reruns the
+# script in a new thread. Qiskit 2.4.2 is tested and works with Streamlit reruns.
+qiskit>=2.4.2,<2.5        # tested with 2.4.2
+qiskit-aer>=0.18,<1.0     # tested with 0.18.4 (local quantum simulator)
+numpy>=1.26               # tested with 2.5.5
+matplotlib>=3.8           # tested with 3.11.2
+streamlit>=1.40           # tested with 1.69.0
+pylatexenc>=2.10          # needed by Qiskit to draw circuit diagrams with Matplotlib

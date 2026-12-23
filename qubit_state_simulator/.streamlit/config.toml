@@ -1,0 +1,12 @@
+# Streamlit theme for the Qubit States Simulator.
+# Streamlit reads this file when you run "streamlit run app.py" from this folder.
+[theme]
+base = "light"
+primaryColor = "#2563eb"
+backgroundColor = "#f8fafc"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#0f172a"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
